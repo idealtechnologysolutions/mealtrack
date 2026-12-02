@@ -281,8 +281,8 @@ input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{ou
 <span style="font-size: 14px; color: #475569">{{tGrade}} · {{rTotal}} students · Signed in as {{userName}}, so only your classroom is shown. Tap a photo to open a profile.</span>
 <sc-if value="{{isGSRP}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: #FFF4E5; border: 1px solid #FBD38D; color: #7A3E00; font-size: 13px">
-<strong>GSRP pre-K room · served family style, no meal choices.</strong>
-<span>Mark each child Present or Absent, then Meal and Snack. Present children are fed, so both are on by default. Sign the weekly MDE 5-day sheet. Reported separately from K–5.</span>
+<strong>GSRP pre-K room · served family style, no meal choices · two counts a day.</strong>
+<span>Morning: Present / Absent plus breakfast and lunch. Noon: the snack count, because some children go home at noon. Sign the weekly MDE 5-day sheet. Reported separately from K–5.</span>
 </div>
 </sc-if>
 </div>
@@ -420,8 +420,8 @@ input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{ou
 <thead><tr style="background: #F8FAFC; text-align: left">
 <th scope="col" style="padding: 10px 12px; font-size: 12px; color: #475569">Student</th>
 <th scope="col" style="padding: 10px 12px; font-size: 12px; color: #475569">Present / Absent</th>
-<th scope="col" style="padding: 10px 12px; font-size: 12px; color: #475569">Meal</th>
-<th scope="col" style="padding: 10px 12px; font-size: 12px; color: #475569">Snack</th>
+<th scope="col" style="padding: 10px 12px; font-size: 12px; color: #475569">Breakfast + lunch (morning count)</th>
+<th scope="col" style="padding: 10px 12px; font-size: 12px; color: #475569">Snack (noon count)</th>
 </tr></thead>
 <tbody>
 <sc-for list="{{cards}}" as="s" hint-placeholder-count="3">
@@ -449,14 +449,14 @@ input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{ou
 </div>
 </td>
 <sc-for list="{{s.gChecks}}" as="c" hint-placeholder-count="3">
-<td style="padding: 10px 12px"><button type="button" aria-pressed="{{c.on}}" aria-label="{{c.label}} served to {{s.name}}" onClick="{{c.toggle}}" disabled="{{c.disabled}}" style="min-height: 38px; min-width: 96px; padding: 0 10px; border-radius: 10px; border: 1.5px solid; font-size: 13px; font-weight: 700; cursor: pointer; {{c.style}}">{{c.text}}</button></td>
+<td style="padding: 10px 12px"><button type="button" aria-pressed="{{c.on}}" aria-label="{{c.label}} served to {{s.name}}" onClick="{{c.toggle}}" disabled="{{c.disabled}}" style="min-height: 38px; min-width: 96px; padding: 0 10px; border-radius: 10px; border: 1.5px solid; font-size: 13px; font-weight: 700; cursor: pointer; {{c.style}}">{{c.text}}</button><sc-if value="{{c.showLeft}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{c.leftToggle}}" style="display: block; margin-top: 4px; border: 0; background: none; padding: 2px 0; color: #7A3E00; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer">{{c.leftLabel}}</button></sc-if></td>
 </sc-for>
 </tr>
 </sc-for>
 </tbody>
 </table>
 </div>
-<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5">Attendance goes to the kitchen by 9:00 AM. Every child marked Present gets the Meal and the Snack (family style, at least 3 of the 5 components with skim white milk). Turn one off only if the child did not eat it. These fill in the weekly MDE sheet.</p>
+<p style="margin: 0; font-size: 13px; color: #475569; line-height: 1.5">Two counts a day for GSRP. Morning (reminder 8:45, due 9:00 AM): attendance plus breakfast and lunch. Noon (reminder 12:00, due 12:30 PM): snack, only for children still in class; mark anyone who went home at noon as “Left at noon”. Both fill in the weekly MDE sheet.</p>
 </div>
 </sc-if>
 <sc-if value="{{gTabWeek}}" hint-placeholder-val="{{ false }}">
@@ -507,6 +507,17 @@ input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{ou
 </section>
 </sc-if>
 
+<sc-if value="{{showNoonPanel}}" hint-placeholder-val="{{ false }}">
+<section aria-label="GSRP noon snack count" style="background: #FFFFFF; border: 1.5px solid #0A6E8C; border-radius: 16px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-weight: 700; font-size: 15px">Noon snack count · {{tRoom}} · due 12:30 PM</span>
+<span style="font-size: 13px; color: #475569">{{noonText}}</span>
+</div>
+<sc-if value="{{noonNotDone}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{openNoon}}" style="height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: #0A6E8C; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer">Submit noon snack count</button>
+</sc-if>
+</section>
+</sc-if>
 <sc-if value="{{hasLatePending}}" hint-placeholder-val="{{ false }}">
 <section aria-label="Late arrivals" style="position: sticky; bottom: 112px; z-index: 2; background: #FFF4E5; border: 1px solid #FBD38D; border-radius: 16px; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: #7A3E00">
 <div style="display: flex; flex-direction: column; gap: 4px">
@@ -1703,6 +1714,39 @@ input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{ou
 </div>
 </sc-if>
 
+<!-- ============ GSRP NOON SNACK COUNT ============ -->
+<sc-if value="{{noonOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; overflow-y: auto; z-index: 50">
+<div role="dialog" aria-modal="true" aria-labelledby="noon-title" style="background: #FFFFFF; border-radius: 18px; width: 100%; max-width: 620px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 20px 24px; border-bottom: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 4px">
+<h2 id="noon-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Noon snack count · {{tRoom}}</h2>
+<span style="font-size: 13px; color: #475569">{{tSchoolFull}} · {{userName}} · {{today}}</span>
+</div>
+<div style="padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 15px; font-weight: 700">{{noonSummary}}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px">I attest that the children counted above are still in class and will be served the snack family style, and that children who left at noon are not counted.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="noon-sig" style="font-size: 13px; font-weight: 600">Type your full legal name to sign</label>
+<input id="noon-sig" type="text" value="{{sig}}" onChange="{{onSig}}" placeholder="e.g. {{tSigName}}" autocomplete="name" style="height: 48px; padding: 0 14px; border: 1px solid #94A3B8; border-radius: 10px; font-size: 18px; font-family: 'Space Grotesk', sans-serif; font-style: italic; color: #0F172A">
+</div>
+<sc-if value="{{sigMismatch}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; color: #912018">Type your name as it is on file: {{tSigName}}</span></sc-if>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 44px">
+<input type="checkbox" checked="{{agree}}" onChange="{{onAgree}}" style="width: 20px; height: 20px; accent-color: #0A6E8C">
+<span>I confirm this noon snack count is accurate.</span>
+</label>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; cursor: pointer; line-height: 1.45">
+<input type="checkbox" checked="{{esign}}" onChange="{{onEsign}}" style="width: 20px; height: 20px; accent-color: #0A6E8C; flex: none; margin-top: 1px">
+<span>I agree to sign electronically. My electronic signature is legally binding, the same as my handwritten signature.</span>
+</label>
+</div>
+<div style="padding: 16px 24px; border-top: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; background: #F8FAFC">
+<button type="button" onClick="{{closeNoon}}" style="height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-weight: 600; font-size: 15px; cursor: pointer">Back to register</button>
+<button type="button" onClick="{{signNoon}}" disabled="{{cantSign}}" style="height: 48px; padding: 0 22px; border-radius: 12px; border: 0; font-weight: 700; font-size: 15px; {{signStyle}}">Sign &amp; send to kitchen</button>
+</div>
+</div>
+</div>
+</sc-if>
+
 <!-- ============ LATE-ARRIVAL UPDATE ============ -->
 <sc-if value="{{lateOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px; overflow-y: auto; z-index: 50">
@@ -2421,7 +2465,8 @@ class Component extends DCLogic {
       rem: [
         { label: 'Morning count', note: 'Breakfast check-offs + lunch, snack and supper sign-ups · due 9:00 AM', time: '07:00', on: true, email: true, sms: true },
         { label: 'Last call', note: 'Only rooms that haven\'t submitted yet', time: '08:30', on: true, email: true, sms: true },
-        { label: 'Past due alert', note: 'To the Food Service Admin, rooms still missing at 9:00', time: '09:05', on: true, email: true, sms: false }
+        { label: 'Past due alert', note: 'To the Food Service Admin, rooms still missing at 9:00', time: '09:05', on: true, email: true, sms: false },
+        { label: 'GSRP noon snack count', note: 'GSRP rooms only · snack for children still in class · due 12:30 PM', time: '12:00', on: true, email: true, sms: true }
       ]
     };
   }
@@ -2843,6 +2888,9 @@ class Component extends DCLogic {
     const chk = st.chk || { m: {}, s: {} };
     const toggleChk = (k, sid) => () => { const c = JSON.parse(JSON.stringify(st.chk || { m: {}, s: {} })); c[k] = c[k] || {}; c[k][sid] = c[k][sid] === false; this.setState({ chk: c }); };
     let gMeal = 0, gSnack = 0;
+    // Brian via Michael (Dec 2): GSRP has two counts. Morning (8:45 reminder): breakfast + lunch. Noon (12:00 reminder, due 12:30): snack, because some children leave at noon.
+    const noonDone = (st.noonSigned || {})[RK];
+    const leftNoon = st.leftNoon || {};
     const cards = ROSTER.map((s) => {
       const isAbsent = st.att[s.sid] === 'absent';
       const picks = MEALS.map((m) => (st.sel[m.id] || {})[s.sid]);
@@ -2859,10 +2907,16 @@ class Component extends DCLogic {
       const alert = s.allergy || (s.diet !== 'Standard' ? s.diet : '');
       const pmAbsent = (st.pm || {})[s.sid] === 'absent';
       const amOk = !isAbsent || isLate;
-      const gChecks = [['m', 'Meal', amOk], ['s', 'Snack', amOk]].map(([k, label, enabled]) => {
-        const on = (chk[k] || {})[s.sid] !== false && enabled;
-        if (on && isGSRP) { if (k === 'm') gMeal++; else gSnack++; }
-        return { label, on, disabled: !enabled, text: on ? '✓ ' + label : label, style: on ? 'background:#085D3A;color:#FFFFFF;border-color:#085D3A' : (enabled ? OFF : 'background:#F1F5F9;color:#94A3B8;border-color:#E2E8F0'), toggle: toggleChk(k, s.sid) };
+      const left = !!leftNoon[s.sid];
+      const gChecks = [['m', 'Breakfast + lunch', amOk && !locked], ['s', 'Snack', amOk && locked && !noonDone && !left]].map(([k, label, enabled]) => {
+        const counted = (chk[k] || {})[s.sid] !== false && amOk && !(k === 's' && left);
+        if (counted && isGSRP) { if (k === 'm') gMeal++; else gSnack++; }
+        const on = counted && (k === 'm' || locked);
+        const text = k === 's' && !locked ? 'At noon' : (k === 's' && left ? 'Left at noon' : (on ? '✓ ' + label : label));
+        const isLeftOrWait = k === 's' && (!locked || left);
+        return { label, on, disabled: !enabled, text, style: on ? 'background:#085D3A;color:#FFFFFF;border-color:#085D3A' : (isLeftOrWait ? 'background:#FFF4E5;color:#7A3E00;border-color:#FBD38D' : (enabled ? OFF : 'background:#F1F5F9;color:#94A3B8;border-color:#E2E8F0')), toggle: toggleChk(k, s.sid),
+          showLeft: k === 's' && isGSRP && locked && !noonDone && amOk, leftLabel: left ? 'Undo: still in class' : 'Left at noon',
+          leftToggle: () => { const ln = Object.assign({}, st.leftNoon); if (ln[s.sid]) delete ln[s.sid]; else ln[s.sid] = true; this.setState({ leftNoon: ln }); } };
       });
       return {
         name: s.name, sid: s.sid, ...this.pv(s), hasAlert: !!alert, alert, parentPick: !isGSRP && !!(st.pPicked || {})[s.sid] && !isAbsent,
@@ -2908,8 +2962,8 @@ class Component extends DCLogic {
     });
     if (isGSRP) recorded = present;
     const mealSummary = isGSRP
-      ? [{ label: 'Meal', text: gMeal + ' served' + (lateCount ? ' (incl. ' + lateCount + ' late)' : '') },
-         { label: 'Snack', text: gSnack + ' served' + (lateCount ? ' (incl. ' + lateCount + ' late)' : '') }]
+      ? [{ label: 'Breakfast + lunch', text: gMeal + ' served' + (lateCount ? ' (incl. ' + lateCount + ' late)' : '') },
+         { label: 'Snack', text: noonDone ? gSnack + ' served · noon count signed ' + noonDone.at : (locked ? gSnack + ' expected · noon count due 12:30 PM' : 'Counted at noon (due 12:30 PM)') }]
       : MEALS.map((m) => ({ label: m.short, text: m.opts.map((o, i) => counts[m.id][i] + ' ' + o).join(' · ') }));
     const cantSubmit = locked || recorded < present || lateMissing > 0;
     const sigOk = st.sig.trim().toLowerCase().replace(/\s+/g, ' ') === (A0.sig || '').toLowerCase();
@@ -2988,12 +3042,25 @@ class Component extends DCLogic {
     };
     return {
       ...lateVals, ...gsrpVals,
+      showNoonPanel: isGSRP && locked, noonNotDone: !noonDone, noonOpen: !!st.noonOpen,
+      noonText: noonDone ? 'Signed by ' + noonDone.by + ' at ' + noonDone.at + ' · ' + noonDone.n + ' snacks sent to the kitchen.' : 'Reminder sent at 12:00. Mark children who went home at noon, then sign. ' + gSnack + ' snacks expected.',
+      noonSummary: gSnack + ' snacks · ' + Object.keys(leftNoon).filter((k) => ROSTER.some((x) => x.sid === k)).length + ' left at noon · ' + absent + ' absent',
+      openNoon: () => this.setState({ noonOpen: true, sig: '', agree: false, esign: false }),
+      closeNoon: () => this.setState({ noonOpen: false }),
+      signNoon: () => {
+        const tNow = this.nowTime(), seal = this.seal(A0.email + '|noon|' + today + '|' + tNow + '|' + gSnack);
+        const ns = Object.assign({}, st.noonSigned); ns[RK] = { at: tNow, by: st.sig, n: gSnack };
+        const row = { date: today, period: 'GSRP noon snack count', room: A0.room, present: (present - Object.keys(leftNoon).length) + ' in class', breakdown: 'Snack: ' + gSnack, by: st.sig + ' · ' + seal.id, time: tNow };
+        this.setState({ noonSigned: ns, noonOpen: false, subsNew: [row].concat(st.subsNew) });
+        this.log('Signed GSRP noon snack count · ' + A0.room + ' (' + gSnack + ')');
+        this.showToast('Noon snack count sent to the kitchen · ' + gSnack + ' snacks');
+      },
       rTotal: ROSTER.length, cards, present, absent, recorded, locked, isGSRP, notGSRP: !isGSRP,
       tRoom: A0.room || 'Room 205', tGrade: A0.grade, tSchoolFull: A0.school + ' Elementary', tSigName: A0.sig || 'Your name',
       dueLabel: locked ? (lateSub ? 'Submitted late · ' + lateSub : 'Submitted') : (pastCutoff ? 'Past the 10:00 AM cut-off' : (late ? 'Past due' : 'Due by 9:00 AM')),
       dueStyle: locked ? 'background:#ECFDF3;color:#085D3A' : (late ? 'background:#FEF3F2;color:#912018' : 'background:#E6F6FA;color:#074F66'),
       dueText: isGSRP
-        ? 'Mark each child Present or Absent and submit by 9:00 AM. Present children get the Meal and the Snack, so there are no choices to make. Sign the weekly sheet on Friday.'
+        ? 'Morning count (reminder 8:45, due 9:00 AM): Present / Absent plus breakfast and lunch. Noon count (reminder 12:00, due 12:30 PM): snack for children still in class. Sign the weekly sheet on Friday.'
         : 'Breakfast is served in the classroom: check it off. Sign each child up for lunch, the after-school snack and the Supper Program (cafeteria). Everything goes to the kitchen by 9:00 AM.',
       showReminder: !locked,
       reminderText: pastCutoff
@@ -3017,7 +3084,7 @@ class Component extends DCLogic {
       submitHint: locked ? 'Submitted and signed for today.' : (recorded < present ? (present - recorded) + ' student(s) still need breakfast and all sign-ups.' : (lateMissing > 0 ? 'Finish the sign-ups for the late arrival(s).' : 'Ready — you will review and sign before it is sent.' + (lateCount ? ' Includes ' + lateCount + ' late arrival(s), breakfast missed.' : ''))),
       submitLabel: amended ? 'Send updated count' : (isGSRP ? 'Submit morning attendance' : 'Submit 9:00 AM count'),
       doneLate: !!lateSub, doneLateAt: lateSub || '',
-      lockedText: amended ? 'Updated count signed and sent.' : lateSub ? 'Submitted late at ' + lateSub + ' and signed. Food Service and the kitchen were alerted.' : (isGSRP ? 'Attendance submitted — the kitchen is preparing the meal and snack.' : 'Morning count submitted and signed.'),
+      lockedText: amended ? 'Updated count signed and sent.' : lateSub ? 'Submitted late at ' + lateSub + ' and signed. Food Service and the kitchen were alerted.' : (isGSRP ? 'Morning count submitted — breakfast and lunch sent to the kitchen. The snack count is due at noon.' : 'Morning count submitted and signed.'),
       amend: () => { const s2 = Object.assign({}, st.submitted); delete s2[RK]; const am = Object.assign({}, st.amended); am[RK] = true; this.setState({ submitted: s2, amended: am }); },
       openModal: () => this.setState({ modal: true, sig: '', agree: false, esign: false }),
       closeModal: () => this.setState({ modal: false }),
